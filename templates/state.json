@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "created_at": "YYYY-MM-DDTHH:mm:ss+08:00",
+  "updated_at": "YYYY-MM-DDTHH:mm:ss+08:00",
+  "user_goal": "",
+  "artifacts_dir": "verification",
+  "device": {
+    "alias": "my-pixel",
+    "model": null,
+    "codename": null,
+    "sku": null,
+    "android_release": null,
+    "build": null,
+    "security_patch": null,
+    "serial_local_only": null,
+    "transport": "none"
+  },
+  "intake": {
+    "chosen_groups": [],
+    "skipped_groups": [],
+    "human_available_now": true,
+    "already_tested_notes": "",
+    "notes": ""
+  },
+  "current_step": "intake",
+  "breakpoint": {
+    "name": "grapheneos_decision",
+    "status": "pending",
+    "prompted_at": null,
+    "decision": null,
+    "backup_and_wipe_confirmed": false,
+    "confirmed_at": null,
+    "note": "只有原厂验机报告给用户看后，用户单独明确选择才可进入刷机；默认不刷。"
+  },
+  "destructive_consents": [],
+  "checks": {
+    "A": {
+      "title": "开箱与外观",
+      "status": "pending",
+      "mode": "human",
+      "summary": "",
+      "evidence": [],
+      "notes": ""
+    },
+    "B": {
+      "title": "只读身份与基线",
+      "status": "pending",
+      "mode": "agent",
+      "summary": "",
+      "evidence": [],
+      "notes": ""
+    },
+    "C": {
+      "title": "解锁→回锁（可选、清数据）",
+      "status": "pending",
+      "mode": "mixed",
+      "summary": "",
+      "evidence": [],
+      "notes": "默认跳过；需单独知情同意"
+    },
+    "D": {
+      "title": "屏幕显示",
+      "status": "pending",
+      "mode": "mixed",
+      "summary": "",
+      "evidence": [],
+      "notes": ""
+    },
+    "E": {
+      "title": "相机与录像",
+      "status": "pending",
+      "mode": "mixed",
+      "summary": "",
+      "evidence": [],
+      "notes": ""
+    },
+    "F": {
+      "title": "充电与电池",
+      "status": "pending",
+      "mode": "mixed",
+      "summary": "",
+      "evidence": [],
+      "notes": ""
+    },
+    "G": {
+      "title": "传感器/触控/音频/振动/指纹",
+      "status": "pending",
+      "mode": "mixed",
+      "summary": "",
+      "evidence": [],
+      "notes": ""
+    },
+    "H": {
+      "title": "通话/移动网络/Wi‑Fi/蓝牙",
+      "status": "pending",
+      "mode": "mixed",
+      "summary": "",
+      "evidence": [],
+      "notes": ""
+    },
+    "I": {
+      "title": "系统更新 OTA",
+      "status": "pending",
+      "mode": "mixed",
+      "summary": "",
+      "evidence": [],
+      "notes": ""
+    },
+    "J": {
+      "title": "GrapheneOS 刷机（可选进阶）",
+      "status": "pending",
+      "mode": "mixed",
+      "summary": "",
+      "evidence": [],
+      "notes": "只在断点明确选择后，见 docs/grapheneos.md"
+    },
+    "K": {
+      "title": "收尾清理与交付",
+      "status": "pending",
+      "mode": "mixed",
+      "summary": "",
+      "evidence": [],
+      "notes": ""
+    }
+  },
+  "next_human_action": null,
+  "timeline": [],
+  "cleanup": {
+    "planned": false,
+    "done": false,
+    "items": []
+  },
+  "privacy": {
+    "raw_artifacts_local_only": true,
+    "shared_after_redaction": false
+  }
+}

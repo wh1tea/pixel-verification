@@ -1,0 +1,17 @@
+# Private, per-user artifacts — never commit raw logs, screenshots, sample media or state
+verification/
+artifacts/
+pixel-verification-logs/
+*.local.md
+*.local.json
+*.local.*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
