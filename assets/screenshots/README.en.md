@@ -2,7 +2,7 @@
 
 > **Language:** [中文](README.md) | **English**
 
-These screenshots **have been reviewed and approved for public release by the repository owner** (2026‑12‑17). For each image's source, privacy check, and approval record, see [PRIVACY-REVIEW.en.md](../../PRIVACY-REVIEW.en.md). All four are 1080×2400 PNGs with no EXIF; they do not contain serial numbers, IMEI, phone numbers, notification content, SSID/IP/MAC, or faces.
+These screenshots **have been reviewed and approved for public release by the repository owner** (2026‑12‑17). All four are 1080×2400 PNGs with no EXIF; they do not contain serial numbers, IMEI, phone numbers, notification content, SSID/IP/MAC, or faces.
 
 | File | What it shows | Notes |
 |---|---|---|

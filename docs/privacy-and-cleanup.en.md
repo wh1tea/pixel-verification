@@ -9,7 +9,7 @@
 ## 0. One-Minute Version
 
 1. **Raw evidence stays local only**: `verification/logs/`, `verification/test-assets/`, raw screenshots/videos/recordings are not uploaded to the repository, sent to chat, or put in cloud drives.
-2. **Redact first, then share**: give only necessary summaries; replace/cover serial numbers, IMEI, phone numbers, real Wi‑Fi names, IP/MAC, accounts, faces, voices, addresses, etc. The four screenshots already in the repository were reviewed one by one per [PRIVACY-REVIEW.en.md](../PRIVACY-REVIEW.en.md) and approved by the owner for public release as of 2026-12-17; however, “already in the repository” does not mean new material is cleared—new images still require fresh review first.
+2. **Redact first, then share**: give only necessary summaries; replace/cover serial numbers, IMEI, phone numbers, real Wi‑Fi names, IP/MAC, accounts, faces, voices, addresses, etc. The four screenshots already in the repository were reviewed one by one and approved by the owner for public release as of 2026-12-17; however, “already in the repository” does not mean new material is cleared—new images still require fresh review first.
 3. **Cleanup starts with a list, item by item with your consent**: the Agent does not delete your personal files, system packages, or unknown files; does not uninstall helper apps that may affect calls on its own; does not touch your accounts, passwords, verification codes, or proxy/VPN configuration.
 4. **Cleanup ≠ factory reset**: Group K cleanup is mandatory wrap-up; factory reset is optional and needs **separate explicit consent**. A factory reset may wipe the just-configured calling helper environment and make calls fail again (see Section 4).
 
@@ -64,7 +64,7 @@ B3 Lock state | ✅ Observed pass | <date time> | flash.locked=1 / verifiedboots
 - **Metadata**: EXIF in camera photos/videos may contain GPS, device, time; strip metadata with reliable tools or reshoot before sending. Screenshots usually carry less metadata, but do not let that skip visual inspection.
 - **Video**: keep only necessary clips; cover/mute faces and conversations; report only technical metrics (resolution, frame rate, duration, decode exit code). If an unboxing rights-protection video must be kept raw, keep it **local only** and handle it per platform requirements when submitting.
 - **Audio**: only for your own playback confirmation; the report notes only duration, codec, and level summary; do not upload raw voices.
-- **Repository/public material**: the four images in `assets/screenshots/` have been reviewed one by one per [PRIVACY-REVIEW.en.md](../PRIVACY-REVIEW.en.md) and approved by the owner for public release as of 2026-12-17; new images must be reviewed again—do not treat “already in the repository” as publication permission; do not add your own unredacted screenshots/sample shots to the repository or public posts.
+- **Repository/public material**: the four images in `assets/screenshots/` have been reviewed one by one and approved by the owner for public release as of 2026-12-17; new images must be reviewed again—do not treat “already in the repository” as publication permission; do not add your own unredacted screenshots/sample shots to the repository or public posts.
 - **Do not promise “unrecoverable”**: ordinary deletion/gallery trash/emptying trash is not secure erase; for sensitive photos/videos consider encrypted storage or thoroughly deleting the original files according to your device and situation.
 
 ---

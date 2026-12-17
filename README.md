@@ -8,7 +8,7 @@
 
 > **English documentation** starts at [README.en.md](README.en.md); every guide has an English counterpart in the same directory.
 
-- 当前为 **v0.1 公开发布版**：脚本未在本仓库重新绑定真机回归；文中的实测证据来自一次真实 Pixel 8 验机。四张截图与全部文字已由所有者审阅并批准公开（见 [PRIVACY-REVIEW.md](PRIVACY-REVIEW.md)）；维护源：<https://github.com/wh1tea/pixel-verification>。
+- 当前为 **v0.1 公开发布版**：脚本未在本仓库重新绑定真机回归；文中的实测证据来自一次真实 Pixel 8 验机。四张截图与全部文字已由所有者审阅并批准公开；维护源：<https://github.com/wh1tea/pixel-verification>。
 - 仓库内**没有**打包 <code>platform-tools</code>、固件镜像、第三方 APK、签名密钥或任何个人原始日志。
 
 ---
@@ -84,7 +84,7 @@
 
 ## 截图说明（所有者已审阅并批准）
 
-下面三张“原厂系统更新”截图来自刷机前的原厂系统（发现更新与下载进度为 Android 15 界面，已是最新为 OTA 到 Android 17 后的界面）；另一张是 GrapheneOS 首次开机后的主页。都是本仓库所有者自愿提供、并于 2026‑12‑17 审阅批准公开的截图。逐张说明、风险与审批记录见 [PRIVACY-REVIEW.md](PRIVACY-REVIEW.md)。
+下面三张“原厂系统更新”截图来自刷机前的原厂系统（发现更新与下载进度为 Android 15 界面，已是最新为 OTA 到 Android 17 后的界面）；另一张是 GrapheneOS 首次开机后的主页。都是本仓库所有者自愿提供、并于 2026‑12‑17 审阅批准公开的截图。
 
 | 原厂：发现更新 | 原厂：下载安装中 | 原厂：已是最新 | GrapheneOS 主页 |
 |---|---|---|---|
@@ -104,12 +104,11 @@
 
 ## 目录结构
 
-所有中文文档都在同目录提供同名 `.en.md` 英文版（根目录为 README.en.md、SKILL.en.md、PRIVACY-REVIEW.en.md）。
+所有中文文档都在同目录提供同名 `.en.md` 英文版（根目录为 README.en.md、SKILL.en.md）。
 
     pixel-verification/
     ├── README.md / README.en.md      中文 / 英文总览与快速开始
     ├── SKILL.md / SKILL.en.md        给 Agent 的执行协议（硬规则在这里）
-    ├── PRIVACY-REVIEW.md            截图/隐私审阅与批准记录
     ├── LICENSE                      MIT
     ├── prompts/
     │   └── agent-quickstart.md      复制给 Agent 的开工提示词

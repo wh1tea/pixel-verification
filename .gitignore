@@ -2,6 +2,7 @@
 verification/
 artifacts/
 pixel-verification-logs/
+.private/
 *.local.md
 *.local.json
 *.local.*

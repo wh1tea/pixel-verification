@@ -8,7 +8,7 @@ This repository distills the full, bumpy journey of one real Pixel 8—from unbo
 
 > **Chinese documentation** starts at [README.md](README.md); every guide has a Chinese counterpart in the same directory.
 
-- Current status: **v0.1 public release**. The scripts have not been re-run against a real device in this repository; the measured evidence in these pages comes from one real Pixel 8 verification. All four screenshots and all text were reviewed and approved for public release by the owner (see [PRIVACY-REVIEW.en.md](PRIVACY-REVIEW.en.md)); maintained at: <https://github.com/wh1tea/pixel-verification>.
+- Current status: **v0.1 public release**. The scripts have not been re-run against a real device in this repository; the measured evidence in these pages comes from one real Pixel 8 verification. All four screenshots and all text were reviewed and approved for public release by the owner; maintained at: <https://github.com/wh1tea/pixel-verification>.
 - The repository does **not** bundle <code>platform-tools</code>, firmware images, third-party APKs, signing keys, or any personal raw logs.
 
 ---
@@ -86,7 +86,7 @@ See [docs/checklists.en.md](docs/checklists.en.md) for detailed steps for each g
 
 ## About the screenshots (reviewed and approved by the owner)
 
-The three "stock system update" screenshots below come from the stock system before flashing (the "update available" and "download in progress" screens are the Android 15 UI; the "up to date" screen is after the OTA to Android 17); the fourth is the GrapheneOS home screen after first boot. All were voluntarily provided by the repository owner and reviewed and approved for public release on 2026-12-17. See [PRIVACY-REVIEW.en.md](PRIVACY-REVIEW.en.md) for a screenshot-by-screenshot description, risks, and the approval record.
+The three "stock system update" screenshots below come from the stock system before flashing (the "update available" and "download in progress" screens are the Android 15 UI; the "up to date" screen is after the OTA to Android 17); the fourth is the GrapheneOS home screen after first boot. All were voluntarily provided by the repository owner and reviewed and approved for public release on 2026-12-17.
 
 | Stock: update available | Stock: downloading and installing | Stock: up to date | GrapheneOS home screen |
 |---|---|---|---|
@@ -106,13 +106,12 @@ One measured stock OTA used **3.18 GB in 22 min 49 s** (about 2.3 MB/s), and the
 
 ## Repository layout
 
-Every Chinese document has an English version with the same name plus `.en.md` in the same directory (at the root: README.en.md, SKILL.en.md, PRIVACY-REVIEW.en.md).
+Every Chinese document has an English version with the same name plus `.en.md` in the same directory (at the root: README.en.md and SKILL.en.md).
 
 ```text
 pixel-verification/
 ├── README.md / README.en.md      Chinese / English overview and quick start
 ├── SKILL.md / SKILL.en.md        Execution protocol for Agents (the hard rules live here)
-├── PRIVACY-REVIEW.md             Screenshot/privacy review and approval record
 ├── LICENSE                       MIT
 ├── prompts/
 │   └── agent-quickstart.md       Kickoff prompt to copy to your Agent
