@@ -11,7 +11,7 @@
 ### 0.1 Four Status Terms Do Not Mix Them Up
 
 | Marker | Report status term | When it can be used | Example |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ✅ Observed pass | `pass_observed` | The Agent actually executed or read something this time, or checked objective evidence and saw a passing reading | Read `flash.locked=1`; after dialing the Agent read `ACTIVE` with the timer advancing; a video fully decoded |
 | 👤 User confirmed | `pass_user_confirmed` | You explicitly said “I looked / tried / it passed,” and the Agent did not independently review it | No scratches on the exterior; clear focus at 10 cm; fingerprint “I tried it”; Bluetooth self-test passed |
 | ❌ Fail | `fail` | There is a specific failing reading or phenomenon | After relocking, stock is not green; actual dialing never connects |
@@ -26,7 +26,7 @@
 ### 0.2 Who Does What
 
 | Label | Meaning |
-|---|---|
+| --- | --- |
 | **Agent** | Runs read-only commands, records readings, analyzes files, and drafts the report; before any operation that changes the phone's state it must explain first and obtain your consent |
 | **You** | Look, listen, touch, and take photos; plug and unplug the cable, change USB modes, connect Wi‑Fi, enter passwords, tap dialogs, and press volume keys; make every decision |
 | **Both** | You perform or confirm the action while the Agent simultaneously reads state, times it, and preserves evidence |
@@ -49,7 +49,7 @@
 ### 0.5 Master Table and Routes
 
 | Group | One-sentence summary | Recommended for a first check? | Led by | Prerequisites / consent | Details |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | A Unboxing and appearance | Packaging, accessories, scratches on body and screen, buttons, applying protector and case | **Required** | You | Before powering on; record continuously | [Group A](#a-unboxing-and-appearance-before-first-boot) |
 | B Read-only identity and baseline | Model, lock and boot chain, OS, unlock eligibility, static battery health | **Required** | Agent reads + you authorize and check | Needs computer + USB debugging; read-only | [Group B](#b-read-only-identity-and-baseline) |
 | C Unlock → Relock | fastboot unlock, verify, relock, verify again; data wiped twice | No (**explicit consent only**) | Agent sends commands + you press volume keys | Separate consent; backup; battery ≥30% | [Group C](#c-unlock-and-relock-optional-and-destructive) |
@@ -83,7 +83,7 @@ A Unboxing and appearance (human, before powering on)
 **Evidence**: your explicit conclusion plus unboxing or defect photos/video (local only; make sure names, phone numbers, addresses, and order numbers on labels are not shared).
 
 | ID | Check | How to do it | Who | Pass criterion (this session's reference) | Evidence | Necessity |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | A1 | Packaging and unboxing video | Record continuously from opening the shipping bag, capturing the outer packaging, seals, interior tray, and each item as it is taken out | You (Agent reminds) | Outer packaging intact; video continuous and shows seals/labels/accessories clearly | Local video; report records user confirmed | Required (recording recommended) |
 | A2 | Accessory inventory | Check against the order: phone, charger, data cable, protective case, screen protector, etc. | You | You confirm all accessories are present and match the order; if anything is missing, photograph it first and contact after-sales | User confirmed; photo optional | Required |
 | A3 | Screen appearance | Look for scratches at about 45°; use black/white backgrounds to check bright spots, light leakage, and tint (powered off for black, or display solid colors) | You (Agent can prepare solid-color images) | You confirm no obvious scratches, bright spots, light leakage, or tint; if abnormal, note the location and photograph it | User confirmed; photos optional | Required |
@@ -102,7 +102,7 @@ A Unboxing and appearance (human, before powering on)
 **Evidence**: read-only collection logs go into your local evidence directory (for example `verification/logs/`). You can use `scripts/collect_readonly.ps1`: by default it writes to `.pixel-verification-logs` under the current directory; only adding `-OutDir .\verification\logs` places it directly in the evidence directory. For usage and privacy warnings see [scripts/README.en.md](../scripts/README.en.md).
 
 | ID | Check | How to do it | Who | Pass or determination (this session's reference) | Evidence | Necessity |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | B1 | Connection and authorization | Phone: Settings > About phone > tap Build number 7 times to enable Developer options; enable USB debugging in Developer options; plug in the cable and tap “Allow” in the phone dialog (ticking “Always allow” recommended) | Both | `adb devices` shows `device` (not `unauthorized`, `offline`, or empty) | Command output log | Required |
 | B2 | Model, codename, SKU, storage | Read `ro.product.model`, `ro.product.device`, SKU, and storage capacity; check against the order and packaging | Agent reads, you check | This session: Pixel 8 / `shiba` / `GPJ41` / 8 GB+128 GB; record other models as they actually are, do not force these values | Read-only log | Required |
 | B3 | Lock and boot chain | Read `ro.boot.flash.locked`, `ro.boot.verifiedbootstate`, `ro.boot.vbmeta.device_state` | Agent | Locked stock state should be `locked=1` / `green` / `locked` (read all three together) | Read-only log | Required |
@@ -113,6 +113,7 @@ A Unboxing and appearance (human, before powering on)
 | B8 | Leave the bootloader | After entering the bootloader, run `fastboot reboot` and wait for the system to boot | Agent | `sys.boot_completed=1`; usually within 1–2 minutes. This session returned to the system in about 30 seconds | Log/timestamps | Required (if the bootloader was entered) |
 
 **Key reminders from this real session**:
+
 - `settings get global oem_unlock_allowed` returned `null` on this phone, meaning the key does not exist; **it does not mean “off.”** Do not use it to decide whether unlocking is possible. The decisive check is `fastboot flashing get_unlock_ability` = `1` in the bootloader. It is normal for this setting to be reset to null after an actual unlock.
 - If the “OEM unlocking” switch in Developer options is greyed out, the phone may first need to go online / sign in to a Google account and stay connected for a while, or set a lock-screen PIN. You handle accounts and passwords; the Agent does not touch them. Eligibility is still determined by `get_unlock_ability`; see [Troubleshooting T5](troubleshooting.en.md#t5-oem-unlock-switch-is-greyed-out-or-oem_unlock_allowed-returns-null).
 - Example read-only commands (`adb`/`fastboot` must already be available on the command line):
@@ -141,12 +142,13 @@ fastboot reboot
 
 **Led by**: the Agent explains each step, executes commands, and records output; confirmation keys on the phone must be pressed by **you personally using the volume keys**.
 **Prerequisites**:
+
 - You have carefully considered it and **separately and explicitly consented** (for example “I agree to unlock and relock, and I understand data will be wiped twice”); not a default checkbox and not consent given under pressure.
 - You have a backup; battery is **≥30% and connected to power**; the data cable connects directly to the computer; `adb`/`fastboot` are ready.
 - The phone must be on a **complete, unmodified stock system** to be allowed to relock; do not relock after flashing non-official images or modifying system partitions while unlocked.
 
 | ID | Check | How to do it | Who | Pass or determination (this session's reference) | Evidence | Necessity |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | C1 | Informed consent | Agent explains “two wipes, backup, duration, risks”; you explicitly agree and the time is recorded | Agent explains, you decide | Report/state contains a record of your explicit consent (do not copy phone numbers or other private data) | report / state | Prerequisite for entering C |
 | C2 | Pre-unlock checks | `adb reboot bootloader` → `fastboot devices` → `fastboot getvar unlocked` (should be `no`) → `fastboot flashing get_unlock_ability` (should be `1`) | Agent; you confirm | Battery, cable, and backup ready; `unlocked:no` and `get_unlock_ability=1`; otherwise stop | Log | Required |
 | C3 | Perform unlock | `fastboot flashing unlock` → warning page appears on the phone, **you use the volume keys to confirm Yes** → data is wiped and the phone reboots to the Welcome screen | Agent sends command, you press keys | Command output `OKAY` (this session `OKAY [0.014s]`); you confirm you pressed the confirmation key yourself | Log + user confirmation | Required (destructive) |
@@ -158,6 +160,7 @@ fastboot reboot
 **Observed this session**: at 12:47:31 the user explicitly consented to two wipes → unlock `OKAY`; after the wipe the setup wizard/Google sign-in needed a network, and the user configured a proxy manually to get through → at 13:17 verified `locked=0/orange/unlocked` → relock `OKAY` → second wipe → at 13:27 verified `locked=1/green/locked`, `get_unlock_ability=1`.
 
 **Red lines (absolutely forbidden in Group C)**:
+
 - Do not execute `fastboot flashing unlock_critical`, `fastboot oem ...`, `fastboot erase ...`, `fastboot flash ...`, or any third-party image (Group C only verifies unlocking and relocking).
 - Do not relock any system that is not complete stock; do not force ahead with low battery, a loose cable, or abnormal command results; do not repeatedly try to “flash until it turns green.”
 - After a wipe, USB debugging authorizations, Wi‑Fi networks, accounts, and settings are all gone; when authorizing again read the dialog carefully before tapping “Allow.” You configure proxy/VPN/Wi‑Fi/account passwords; the Agent does not change them.
@@ -172,7 +175,7 @@ fastboot reboot
 **Prerequisites**: the screen is clean; temporarily changing display settings happens with your consent; screenshots are only a digital-output reference and **cannot prove the physical panel has no bad pixels or flicker**.
 
 | ID | Check | How to do it | Who | Pass or determination (this session's reference) | Evidence | Necessity |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | D1 | Solid colors/grid: bad pixels, tint, light leakage | View 7 images fullscreen in order: red, green, blue, white, black, 50% gray, and a 60px grid (this session used the test images in `assets/screen-test-images/`); focus on bright dots, dark dots, tint, and obvious light leakage on black/white backgrounds | You (Agent prepares images/optionally samples screenshot colors) | You confirm no abnormal dots/tint/obvious light leakage. Central RGB reference from solid-color screenshots this session: red 254/0/0, green 0/255/1, blue 0/0/254, white 255, black 0, gray50 127; the grid was black lines on white | User confirmed + screenshots/color-sampling log (optional) | Recommended (physical appearance is a must-look item) |
 | D2 | 120 Hz smoothness and appearance at minimum brightness | Temporarily enable “Smooth display” in Developer options/settings and scroll; inspect the black/gray images at minimum brightness; restore the original settings afterwards | You feel; Agent reads state and restores | You confirm scrolling is smooth and normal and there is no obvious flicker on black/gray at minimum brightness. This session with high refresh enabled: `mActiveModeId=2`, `renderFrameRate≈120`; restored to 60 Hz afterwards (`mActiveModeId=1`). PWM flicker was not instrumented, only subjectively observed | User confirmed + state log + restore log | Recommended (the PWM subjective item may be skipped and recorded as skipped) |
 
@@ -186,7 +189,7 @@ fastboot reboot
 **Prerequisites**: enough storage; photos/videos may capture faces, rooms, and voices, so **keep them local only** and do not upload them to public repositories or chats.
 
 | ID | Check | How to do it | Who | Pass or determination (this session's reference) | Evidence | Necessity |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | E1 | Photos from all three cameras | Take at least 1 photo each with the main camera 1x, ultrawide 0.5x, and front camera (10 photos total this session); review them and pull them for checking | You shoot/review; Agent checks | All three cameras produce openable photos; this session's EXIF reference: main about 24 mm f/1.68, ultrawide about 13 mm f/2.2, front 2736×3648; you confirm the images are clear and not abnormal | Samples local only + EXIF summary log + user confirmed | Recommended |
 | E2 | 10 cm close-up focus | Hold the main camera about 10 cm from a small object, tap to focus, and take a photo | You | You confirm focus is fast and the image is sharp. EXIF SubjectDistance (about 0.238 m this session) is only supporting information, **not rangefinder evidence**; record only as user confirmed | User confirmed (+ EXIF log for reference) | Recommended |
 | E3 | 4K recording ≥60 seconds + stabilization | Switch the main camera to 4K 30fps, record ≥60 seconds while walking or gently shaking the phone; play it back | You record/play back; Agent inspects the file | You confirm stabilization is normal and playback is smooth. The re-recording this session was 83.74 seconds, 3840×2160 HEVC 30fps, 2512 frames, about 433 MB; full decode exit code 0; frames extracted at 1/20/40/60/82 seconds were all non-black. **The first recording was only 31.7 seconds, below 60 seconds, and was discarded and re-recorded** | Video local only + decode/ffprobe log | Recommended |
@@ -202,7 +205,7 @@ fastboot reboot
 **Prerequisites**: wired testing only needs a charger and cable; wireless/reverse testing needs the matching accessories, and **if you do not have them record not tested—it is not a failure**. Do not deeply discharge the phone just to reach the starting percentage.
 
 | ID | Check | How to do it | Who | Pass or determination (this session's reference) | Evidence | Necessity |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | F1 | Static battery health (compare with B6) | Read `charge_full`, `charge_full_design`, `cycle_count`, and health | Agent | Record actual values; this session 98.42%, 6 cycles, Good. A static reference only, cannot replace a charging test | Log | Recommended (record) |
 | F2 | Wired charging for 30 minutes | Start charging at about 20% (a reference value, no need to force it); connect the original or a reliable charger, record start time and level → leave it for about 30 minutes (screen off as much as possible) → record end time and level | You plug in; Agent records readings/timing | Phone shows it is charging; level rises after 30 minutes; report states the actual start and end percentages. This session the user **chose to skip**, so there are no independent data | `dumpsys battery` logs before and after + timestamps | Recommended (may skip, record `skipped`) |
 | F3 | Wireless charging (only with a charging pad) | Place on a wireless charging pad and confirm it shows wireless charging; record level change over 15–30 minutes (optional) | You place it; Agent records | Recognized as wireless charging and level rises; without a charging pad record `not_tested`, not a failure | Log + user confirmed | Optional (with accessories) |
@@ -218,7 +221,7 @@ fastboot reboot
 **Prerequisites**: some items need Developer options (already enabled in Group B); temporary probe/recording files stay local only and are cleaned up under K after use. The self-built read-only probe `com.example.pixelverify` used this session **is not in this repository**; do not install apps from unknown sources.
 
 | ID | Check | How to do it | Who | Pass or determination (this session's reference) | Evidence | Necessity |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | G1 | Accelerometer, gyroscope, light, proximity sensors | The Agent collects sensor readings; you tilt/rotate the phone, cover the top, and change lighting | Both | Readings change reasonably with actions; reference this session: acceleration magnitude 4.774–15.788 m/s², gyroscope 0.017–0.609 rad/s, light 0.75–30.70 lux; proximity switched 12 times between 0 and 5 (0 when close, 5 when moved away); user confirms the corresponding functions work normally | Probe log + user confirmed | Recommended |
 | G2 | Touch trajectory | Enable “Pointer location” in Developer options; draw/slide continuously with one finger for ≥10 seconds while recording with `getevent`; turn Pointer location off afterwards | You perform; Agent records/restores | Trace is continuous from touch-down to lift, with no breaks or jumps, and coordinates stay on screen (this session 1080×2400 display: X 60–1035, Y 214–2342); this session 11.385 seconds, 2708 points, average interval about 4.2 ms; user confirms tracking feels responsive with no broken touch | Trace log + user confirmed + `pointer_location=null` restore log | Recommended |
 | G3 | Both speakers (left/right/both) | Turn media volume up enough first (this session 25/25 was needed to hear clearly; the earlier 8/25 round where you could not tell was void); play left-channel, right-channel, then stereo test tones (this session a 523.25 Hz pure tone) | You listen; Agent plays/records | You confirm: top earpiece = left channel, bottom speaker = right channel, both together are clear with no distortion; restore the original volume afterwards (8/25 this session) | User confirmed + volume restore log | Recommended |
@@ -239,8 +242,8 @@ fastboot reboot
 > **Most important rule**: `IN_SERVICE` only means the phone registered on the network; **it does not mean calls can connect**. You must actually dial, see `ACTIVE` with the timer advancing, and confirm both sides hear each other clearly for the call to pass. **After flashing GrapheneOS you must again verify by actually dialing**; you cannot reuse pre-flash results.
 
 | ID | Check | How to do it | Who | Pass or determination (this session's reference) | Evidence | Necessity |
-|---|---|---|---|---|---|---|
-| H1 | SIM recognition and mobile data | You insert the SIM and confirm it is recognized; turn Wi‑Fi off, turn mobile data on, and open a web page; the Agent reads network/APN/connectivity | You insert the SIM/open a page; Agent reads | Mobile data is connected and validated, and actually reaches the internet. This session `MOBILE[LTE] CONNECTED`, APN `ctlte`, default network VALIDATED; ping 223.5.5.5 4/4, www.baidu.com 2/2 (about 57.6 ms); Chrome actually loaded a page | Log (redact numbers/IPs) + user confirmed | Recommended |
+| --- | --- | --- | --- | --- | --- | --- |
+| H1 | SIM recognition and mobile data | You insert the SIM and confirm it is recognized; turn Wi‑Fi off, turn mobile data on, and open a web page; the Agent reads network/APN/connectivity | You insert the SIM/open a page; Agent reads | Mobile data is connected and validated, and actually reaches the internet. This session `MOBILE[LTE] CONNECTED`, APN `ctlte`, default network VALIDATED; ping 223.5.5.5 4/4, <www.baidu.com> 2/2 (about 57.6 ms); Chrome actually loaded a page | Log (redact numbers/IPs) + user confirmed | Recommended |
 | H2 | **Actual dialed call (core)** | Call carrier customer service or a friend who agrees; use speakerphone, keep the call connected and converse for ≥15–30 seconds, then hang up; the Agent records call state and timer | You dial/listen; Agent records | UI reaches **ACTIVE with the timer advancing** (successful records this session: 00:26 and 00:12); you confirm both sides hear clearly; log shows ACTIVE/voice RAT (LTE or NR_SA); after hang-up returns to idle. `IN_SERVICE` alone does not count as pass | Call-state log + user confirmed + screenshot (redact numbers) | Recommended (core item) |
 | H3 | Network registration/VoLTE clues (for troubleshooting) | Check voice/data `IN_SERVICE`, voice RAT, `carrier_volte_available_bool`, etc. | Agent | Clues only. After the OTA this session an actual call succeeded while `carrier_volte_available_bool=false` still appeared—**it cannot replace or negate the real call result**; if calls fail handle per [T10–T12](troubleshooting.en.md) | Log | Optional (for troubleshooting) |
 | H4 | Wi‑Fi 2.4 GHz / 5 GHz | Connect to both router bands; check band/frequency, protocol, RSSI, link rate, validation state, and actually use the internet | You connect; Agent reads | Both bands available and can reach the internet. This session 5 GHz: 5745 MHz/11ac/RSSI≈−38 dBm/link 866 Mbps; 2.4 GHz: 2417 MHz/11n/RSSI≈−62 dBm/link 57 Mbps, `NOT_METERED` and `VALIDATED`, and actually carried the 3.18 GB OTA download; you confirm usable | Log (write only band/frequency, **not the real Wi‑Fi name**) | Recommended |
@@ -248,6 +251,7 @@ fastboot reboot
 | H6 | Troubleshooting when calls fail | If H2 stays in DIALING/does not connect: do not keep redialing; check SIM, VoLTE, and carrier configuration per [T10–T12](troubleshooting.en.md); third-party helpers only after your explicit consent | Both | Change to pass only after a later **actual call reaches ACTIVE + timer + two-way audio**; `IN_SERVICE`, installing tools, or working data are not enough | Troubleshooting record + later call evidence | As needed |
 
 **Observed this session (an important piece of history)**:
+
 - Mobile data and dual-band Wi‑Fi passed; Bluetooth was only self-reported by the user.
 - Stock initial H2 **failed twice**: calls at about 14:11 and 14:17 stuck in Calling/DIALING for about 35 s and 29 s and never reached `ACTIVE`; mobile data LTE worked normally and `IN_SERVICE` also appeared; `carrier_volte_available_bool=false` was only a clue. The user later installed Shizuku + Ims and enabled VoLTE, then reported “calls, voice, and VoLTE all passed.”
 - After the OTA the Agent **actually dialed again**, connected with timer 00:26, voice RAT=LTE during the call, and returned to idle after hang-up → this is this session's independently observed call-pass evidence.
@@ -261,7 +265,7 @@ fastboot reboot
 **Prerequisites**: usable Wi‑Fi (completed on 2.4 GHz Wi‑Fi this session); connected to power recommended; enough time. Merely “checking for updates” is read-only; **download and install changes the OS version and must be your decision**.
 
 | ID | Check | How to do it | Who | Pass or determination (this session's reference) | Evidence | Necessity |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | I1 | Check for updates (read-only) | Settings > System > Software update/System update; record current build, patch date, and the update size shown on the page | Agent prompts; you open/confirm | Shows an update available or already up to date, and record actual values. At 14:22 this session a 3.18 GB update appeared and the user chose not to download yet; at 18:37 the update was still offered | Screenshot + build log | Recommended |
 | I2 | Download and install | You decide and tap download/install; keep it charging, do not switch networks or interrupt; the Agent records start/end times, progress, and logs | You authorize; Agent observes/records | Download and install complete with a reboot prompt. This session started at 18:38:20; 3.18 GB took **22 minutes 49 seconds**; `update_engine` showed `All post-install commands succeeded`, `ErrorCode::kSuccess`, `Update successfully applied, waiting to be rebooted.` (duration is this session's reference only; slow networks take longer) | Log summary + progress screenshots + timestamps | Recommended (can be postponed; skip and record `skipped`) |
 | I3 | Reboot and recheck version/lock state | You tap “Restart now”; wait for boot; check `sys.boot_completed`, Android version, build, patch, slot, lock/boot state | You tap; Agent waits/reads | Boot completes; this session 19:01:40 reboot → 19:03:05 boot complete (about 85 seconds); Android 17 / `CP3A.261005.005` / patch 2026‑10‑05 / slot `_a` / `locked=1` / `green` / `locked` | Log + screenshot | Recommended |
@@ -280,7 +284,7 @@ fastboot reboot
 **Led by**: the Agent explains risks, verifies the official package, executes official steps, and records; you decide, make a backup, and confirm on the phone with volume keys. **Do not** flash by yourself following online tutorials.
 
 | ID | Check | How to do it | Who | Pass or determination (this session's reference) | Evidence | Necessity |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | J0 | Human-breakpoint decision | After the stock phase (A, B, and whichever of C–I you chose) ends and the report is delivered, pause; present three options and let you choose | You decide; Agent does not rush or threaten | Continue only if ③ is explicitly chosen; ①② stop at stock (you may still continue to K cleanup); record the choice | report / state | **Mandatory human breakpoint** |
 | J1 | Second confirmation and preparation | You again confirm you have backed up and agree to data wipe; battery ≥30% and connected to power; download the official package and verify signatures (app and zip); only official unmodified packages allowed | You confirm; Agent verifies/explains | Record the second confirmation; official signature verification passes. This session's official zip `shiba-install-2026121000.zip`, 2,229,752,390 bytes, SHA‑256 prefix `ff5263a5…`; verification passed | Hash/signature log + user confirmed | Only after choosing ③ |
 | J2 | Unlock (first wipe) | Enter the bootloader per official documentation, `fastboot flashing unlock`, and you confirm with the volume keys on the phone; after the wipe verify `locked=0/orange/unlocked` | Agent executes, you press keys | Official steps succeed and the unlocked state orange is reached (orange is expected when unlocked, not a fault) | Log + user confirmed | Only after choosing ③ |
@@ -300,7 +304,7 @@ fastboot reboot
 **Principle**: cleanup ≠ factory reset; cleanup is required wrap-up, while factory reset is optional and needs separate explicit consent. See [Privacy and Cleanup](privacy-and-cleanup.en.md).
 
 | ID | Check | How to do it | Who | Pass or determination (this session's reference) | Evidence | Necessity |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | K1 | Cleanup list and consent | The Agent lists apps, files, and settings changed during testing; you confirm what to delete and what to keep | Agent lists; you decide | Consent is recorded; personal data/system packages/unknown packages are not touched | report | Required |
 | K2 | Temporary test apps | Uninstall self-built probes/test apps; calling-helper apps such as Shizuku, Ims, Cinnazuku, PixelVolte5G: you decide whether to keep or remove them | Agent proposes; you decide | This session `com.example.pixelverify` was uninstalled; third-party helper apps were not removed without permission and are recorded per your decision (**removing them may break calling configuration**) | Cleanup log + report | Required |
 | K3 | Test files, gallery trash, cloud/downloads | Delete test photos/videos/recordings/probe output/temporary files from this session; empty the gallery's “Recently deleted”; check cloud sync/backup and download directories; confirm the gallery has no residue after rescanning | Agent deletes with consent; you check cloud | This session deleted `/sdcard/Pictures/PixelVerify` and this session's temporary files under `/data/local/tmp`; rescan found no residue; you check your own gallery/cloud backups, and the report states this truthfully | Cleanup log + screenshot/user confirmed | Required |

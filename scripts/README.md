@@ -7,7 +7,7 @@
 > **隐私警告：采集日志默认只留本机。** `collect_readonly.ps1` 会记录设备序列号、构建/基带信息，并保存 `getprop`、`dumpsys`、`service call iphonesubinfo` 等原始输出；这些内容可能包含设备标识、SIM/网络信息或其他个人数据。公开仓库、截图或聊天前请先脱敏（删除序列号、IMEI、手机号、Wi‑Fi/账号/主机名等），不要直接提交 `pixel-verification-logs/` 或任何原始截图。脚本本身不写主机名，`*_readonly_facts.json` 不含 `host` 字段，但原始采集文件仍按敏感数据对待。
 
 | 脚本 | 用途 | 默认是否碰设备 |
-|---|---|---|
+| --- | --- | --- |
 | `collect_readonly.ps1` | 一次只读采集验收证据（属性、设置、电池、显示、存储、传感器服务、IMEI 诊断、内核信息），写出报告和 facts JSON | 需要一台处于 `device` 状态的 ADB 设备；只读查询，不重启、不清数据、不改设置 |
 | `wait_for_boot.ps1` | 稀疏轮询等待 Android 开机完成（`sys.boot_completed=1`） | 只读查询；不重启、不改设置；重启期间设备消失属预期 |
 | `run_official_flash.ps1` | 包装**未修改**的官方 `flash-all.bat` 并完整记日志 | 默认 **dry-run**：不启动进程、不写文件；只有加 `-Execute` 才真正运行官方脚本 |
@@ -31,7 +31,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\collect_readonly.p
 ```
 
 | 参数 | 默认 | 说明 |
-|---|---|---|
+| --- | --- | --- |
 | `-Serial` | 空（自动） | 目标设备序列号。为空时只有恰好一台 `adb devices` 状态为 `device` 的设备才自动选择；0 台或多台都会警告并以退出码 2 拒绝采集。显式给出但不在 `device` 状态也拒绝（退出码 2）。 |
 | `-Adb` | `adb` | adb 可执行文件名或路径；默认从 `PATH` 找。 |
 | `-OutDir` | `.\pixel-verification-logs` | 输出目录（相对当前目录）。只有在设备检查通过后才会创建。 |
@@ -65,7 +65,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\wait_for_boot.ps1 
 ```
 
 | 参数 | 默认 | 说明 |
-|---|---|---|
+| --- | --- | --- |
 | `-Serial` | 空（自动） | 目标序列号。为空时在轮询中只认恰好一台 `device` 状态设备；若同时出现多台，立即警告并退出 2（不会猜）。还没有任何 `device` 设备时继续等。 |
 | `-Adb` | `adb` | adb 可执行文件名或路径。 |
 | `-TimeoutSeconds` | `300` | 总超时秒数（可小数，必须 > 0）。 |
@@ -99,7 +99,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_official_flash
 ```
 
 | 参数 | 必需 | 说明 |
-|---|---|---|
+| --- | --- | --- |
 | `-OfficialDir` | 是 | 官方包目录，必须存在、是目录，且含 `flash-all.bat`。脚本只读取它；child 的工作目录就是此目录。 |
 | `-LogDir` | 是 | 日志目录；存在时不能是文件。dry-run 不创建；`-Execute` 时按需创建。 |
 | `-ToolsDir` | 否 | 含 `fastboot.exe` 的 platform-tools 目录；存在性会校验，其路径会临时前置到 child 的 `PATH`（只影响本进程与其子进程，不改用户/系统环境变量）。 |

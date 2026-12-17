@@ -7,7 +7,7 @@
 ## At a glance
 
 | Field | Reading on this tested unit | Notes |
-|---|---|---|
+| --- | --- | --- |
 | ro.product.model | Pixel 8 | Do not apply to other Pixels |
 | ro.product.device | shiba | Codename matters most; 8 Pro is husky, 8a is akita (not tested here) |
 | SKU | ro.boot.product.hardware.sku = GPJ41 | May vary by region/batch; not proof of authenticity |

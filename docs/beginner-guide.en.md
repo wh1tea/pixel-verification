@@ -32,7 +32,7 @@ Remember one sentence: **Verify before flashing; prefer read-only; destructive a
 ### Measured Baseline Do Not Apply These Values Blindly to Other Phones
 
 | Item | Actually verified this time | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Model | **Pixel 8 (codename `shiba`, 8 GB + 128 GB, international SKU `GPJ41`)** | Other Pixel models (8a, 9, etc.) have **not been tested on a real device**; the process can be adapted, but UI, camera, thresholds, and carrier configuration may differ |
 | Stock system | Android 15 → OTA to Android 17 (SDK 37), security patch 2026‑10‑05 | Build numbers are recorded for reference only, not as a must-match criterion |
 | Final state (stock phase) | `locked=1` / `verifiedbootstate=green` / `vbmeta.device_state=locked` | Expected values for stock after relocking |
@@ -48,7 +48,7 @@ The repository's [profiles/pixel8-shiba.en.md](../profiles/pixel8-shiba.en.md) r
 The worst mistake in a verification report is writing “it looks fine” as “passed.” This repository uses the following consistent terminology (matching the status terms in [SKILL.en.md](../SKILL.en.md)):
 
 | What the report says | Status term | Meaning | Example |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ✅ **Observed pass** | `pass_observed` | The Agent actually executed or read it this time, or checked objective evidence and saw a pass | The read-only script read `flash.locked=1`; the Agent saw the call reach `ACTIVE` with the timer running |
 | 👤 **User confirmed** | `pass_user_confirmed` | You explicitly said “I did it / I saw it / it passed,” and the Agent did not independently retest it | Fingerprint: “I tried it”; Bluetooth headset: “tested” |
 | ❌ **Fail** | `fail` | There is specific evidence of failure | After relocking, stock is not green; a check reports an explicit error |
@@ -69,7 +69,7 @@ The real record contains examples worth remembering:
 ## 3. How People and the Agent Divide the Work
 
 | | The Agent is responsible for | You (the person) are responsible for |
-|---|---|---|
+| --- | --- | --- |
 | Connection | Checking whether `adb`/`fastboot` are available and running read-only commands | Plugging in the cable, choosing the USB mode, unlocking the screen, and tapping “Allow USB debugging” |
 | Evidence | Running scripts, saving logs to disk, calculating battery health, analyzing touch and screenshot summaries | Looking, listening, touching, and photographing: appearance, display appearance, focus, speakers, vibration, and whether calls are intelligible |
 | Decisions | Explaining each step's purpose, risks, and expected wait, and giving advice | **Making the decision**: which groups to run, whether to unlock or relock, whether to install an OTA, whether to flash, and whether to factory reset |
@@ -142,7 +142,7 @@ A Unboxing and appearance (human, before powering on)
 ### 5.2 Each Group in One Sentence
 
 | Group | What it covers | Led by | Recommended for a first check? | Details |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | A Unboxing and appearance | Packaging, accessories, scratches on the body and screen, buttons, applying protector and case; record on video throughout | You | Required | [Group A](checklists.en.md#a-unboxing-and-appearance-before-first-boot) |
 | B Read-only identity and baseline | Model and codename, serial number check, lock and boot chain, OS version, battery health, unlock eligibility | Agent + you check | Required | [Group B](checklists.en.md#b-read-only-identity-and-baseline) |
 | C Unlock → Relock | fastboot unlock → verify → relock → verify; two data wipes | Agent directs + you press volume keys | No, requires separate explicit consent | [Group C](checklists.en.md#c-unlock-and-relock-optional-and-destructive) |
@@ -190,7 +190,7 @@ A Unboxing and appearance (human, before powering on)
 Verification is not something that finishes with one tap. Below are timings actually measured this time; **they are references only, not promises**.
 
 | Scenario | Measured or observed this time | What you should know |
-|---|---|---|
+| --- | --- | --- |
 | Complete stock phase | From the first read-only collection to OTA completion, spanning about 6.5 hours (including breaks and decision time for the person) | Do not schedule only a few minutes; doing it in several sessions is normal |
 | OTA download + installation | 3.18 GB, **22 minutes 49 seconds** (2.4 GHz Wi‑Fi, about 2.3 MB/s) | Slower networks take longer; do not repeatedly switch networks or interrupt it |
 | Reboot after OTA until boot completes | About **1 minute 25 seconds** | It is normal for adb not to see the device during this time |
@@ -259,7 +259,7 @@ If you do not want to flash: that is completely normal. Keeping the stock system
 ## 10. Glossary
 
 | Term | In plain language |
-|---|---|
+| --- | --- |
 | `adb` | The official command-line tool for communication between a computer and an Android phone. Read-only collection relies on it |
 | `fastboot` | The official computer-side tool for querying or flashing the phone when it is in bootloader mode |
 | Bootloader / Unlocking | The lowest-level boot lock on the phone. Unlocking allows non-stock systems to be flashed, but wipes data and shows an orange warning |

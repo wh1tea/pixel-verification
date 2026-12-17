@@ -24,7 +24,7 @@
 The Agent presents the optional matrix in a single message; if the user asks only for one individual item, do only that item—do not push the whole set. For a full-device verification: **A and B are the minimum required for everyone, and K is the required wrap-up** (consistent with the [checklist](checklists.en.md)); for a first run the recommendation is A, B, D–I, plus wrap-up K; **C and J are not selected by default**. When the user says "test everything", restate: C unlock/relock (wipes data) and J GrapheneOS flashing are destructive/flashing operations—are they explicitly included? **"Test everything" does not mean consent to C or J.**
 
 | Group | What it does | Role and recommendation | Who does it |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | A Unboxing and appearance | Packaging, body, screen scratches, accessories | Required (minimum for everyone) | **Human** looks and photographs |
 | B Read-only identity and baseline | Model/codename, OS, lock state, battery readings, etc. | Required (minimum for everyone; cheapest) | **Agent** read-only collection |
 | C Unlock → relock | Unlock, wipe, re-enable debugging, verify relock; optional destructive step | **Not by default**; only when explicitly needed | Human presses volume keys + Agent directs |
@@ -60,7 +60,7 @@ Record the answers in `intake` and the corresponding `checks` of [templates/stat
 Copy `verification/state.json` from the template in the **user's current working directory** (not in this repository); keep raw evidence in `verification/logs/` (images may go in `verification/test-assets/`) and the report at `verification/report.md`. Do not write user evidence back into the repository. The template's top-level fields (`schema_version: 1`) are as follows; **do not invent a second state file or rename fields**:
 
 | Field | Purpose / how to write it |
-|---|---|
+| --- | --- |
 | `created_at` / `updated_at` | ISO 8601 with time zone, e.g. `2026-12-17T18:37:49+08:00` |
 | `user_goal` | The user's purpose (keep / return window / second-hand, etc.); one sentence is enough |
 | `artifacts_dir` | Default `verification` |
@@ -157,7 +157,7 @@ I will <check every N minutes / wait with a script / report only when the phase 
 ```
 
 | Scenario | Reference measured in this run (single observation) | Normal behavior / what not to do |
-|---|---|---|
+| --- | --- | --- |
 | Stock OTA (~3.18 GB) | Download + installation **22 min 49 s** (~2.3 MB/s); tapping reboot to `boot_completed=1` about **1 min 25 s** | Heavily affected by the network; expect 20–40 minutes or even longer at first. Keep it charging; do not switch networks repeatedly; do not tap check-for-update or take screenshots every few seconds. |
 | GrapheneOS official `flash-all` | **158.9 seconds**, exit code 0 | Not a timeout standard; **do not touch the phone, unplug, run concurrent queries, or kill the process just because 158 seconds passed while it runs**. |
 | Unlock / relock and first-run wizard | Unlock to USB debugging enabled again took roughly a dozen-plus minutes (including the user wizard); after relocking you still wait for first boot | Most of the time is user actions/network; do not press volume keys for the user and do not rush them. |
@@ -263,7 +263,7 @@ Please tell me which option you choose. If you choose ③, please also confirm: 
 ## 10. Preserve Evidence State: Do Not Redo Skipped Items, Do Not Treat Confirmation as Observation
 
 | State | Meaning | Follow-up rule |
-|---|---|---|
+| --- | --- | --- |
 | `pass_observed` | Seen first-hand/measured in this run | May attach a summary and evidence path |
 | `pass_user_confirmed` | The user explicitly said they did it and confirmed | Write "user-confirmed"; **do not upgrade it to first-hand observation** |
 | `fail` | There is specific failure evidence | Keep the failure record; a later success must not erase it |
@@ -280,7 +280,7 @@ Please tell me which option you choose. If you choose ③, please also confirm: 
 ## 11. Common Anti-Patterns at a Glance
 
 | Token-wasting / risky practice | Better practice |
-|---|---|
+| --- | --- |
 | `adb devices` every second / refreshing screenshots repeatedly | `wait_for_boot.ps1` polling every 5–10 seconds with 300–600 second timeout; watch phase changes |
 | Screenshot every 1% of OTA | Key `update_engine` lines + a few milestone screenshots |
 | Pasting whole dumpsys/logcat/large images into chat | Save local files; extract only key lines or script summaries |

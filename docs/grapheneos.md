@@ -49,7 +49,7 @@
 ## 1. 适用范围、风险与准备
 
 | 项目 | 要求 / 说明 |
-|---|---|
+| --- | --- |
 | 设备 | **只对 Pixel 8 / `shiba`** 做实测基线，型号 `GPJ41`、8 GB + 128 GB；必须先用只读方式确认代号/型号，别把别的机型镜像刷进来。其它 Pixel 只按 GrapheneOS 官方支持列表和官方步骤；本仓库未实测。 |
 | 官方入口 | 先读 [GrapheneOS 官方 CLI 安装指南](https://grapheneos.org/install/cli)；发布页 [grapheneos.org/releases](https://grapheneos.org/releases)、签名材料 [grapheneos.org/allowed_signers](https://grapheneos.org/allowed_signers)。本指南不替代官方步骤。 |
 | 前置门槛 | 已过[第 0 节断点](#0-断点是否刷-grapheneos必须由用户单独明确选择)，且已完成备份/清空确认；手机电量充足、电脑 USB 直连稳定、网络可用；用户人在手机旁。 |
@@ -132,7 +132,7 @@
 ### 4.1 那次实际读数
 
 | 项目 | 本次实测 |
-|---|---|
+| --- | --- |
 | 刷入/首次启动 | GrapheneOS **2026121000**（官方 `shiba-install-2026121000.zip`，回锁后首次启动成功） |
 | 重启时自动更新 | 2026121000 → **2026121001**；build `CP4A.261205.008.B2`；Android 17 / SDK 37；安全补丁 `2026-12-05`；slots `_b`；`sys.boot.reason=reboot,ota`。**具体下载时点未抓 log，不能据此说下载用了多久。** |
 | 最终锁状态 | `ro.boot.flash.locked=1`、`ro.boot.verifiedbootstate=yellow`、`ro.boot.vbmeta.device_state=locked`（21:09:10 只读采集）；回锁后 fastboot 当时读到 `unlocked:no`。 |
@@ -200,7 +200,7 @@
 ## 7. 证据口径：哪些能说，哪些不能说
 
 | 类型 | 本次可以写的内容 | 不能扩大的结论 |
-|---|---|---|
+| --- | --- | --- |
 | 官方说明（2026-12-17 查阅） | 官方 CLI 的解锁/刷机/回锁顺序与警告；GrapheneOS 自定义 AVB 导致回锁 `yellow`；Pixel 8 官方 verified boot hash `cd7479653aa88208f9f03034810ef9b7b0af8a9d41e2000e458ac403a2acb233`。 | 不把官方文档当作已实测；官方页面会变，不能保证最新。 |
 | 本次实测 | 官方包 SHA-256/签名结果；官方 `flash-all.bat` EXIT 0 / 158.9 秒；锁状态 `locked=1`/`yellow`；自动 OTA 到 2026121001（`CP4A.261205.008.B2`、Android 17、补丁 2026-12-05、slot `_b`）；SELinux Enforcing；电池 98.55%；`/data` 约 3%；实际拨号 ACTIVE 并计时；重启后 override 为 null、server 不在仍可用。 | 不写成所有机器/所有运营商都会一样；不说“永久解决 VoLTE”；不说“已证明正品/全新”；不把 `yellow` 写成异常；不把 158.9 秒当保证。 |
 | 未验证 / 待复查 | 动画提示黄色启动页的 hash 是否与官方一致（未逐字拍照）；Carrier overrides 是否持久（实测重启后看不到）；各 helper 的贡献（未消融）；GrapheneOS 下完整 D1–D6（未重跑）；长期稳定性（未测）；独立审计（未做）；保修（无保证）。 | 不写成“已验证”“永久修复”“已全面复测”“有保修”。 |

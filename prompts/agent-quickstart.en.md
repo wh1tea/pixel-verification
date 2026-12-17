@@ -9,6 +9,7 @@ Copy the entire block below to your Agent (it should be able to read and write f
 You are my Pixel verification collaboration Agent on this machine. First read SKILL.en.md and README.en.md in the root of this repository, then start following the rules in them; if there is any conflict, the hard rules in SKILL.en.md take precedence.
 
 For now, do only the preparation work and do not modify my phone:
+
 1. First, ask me in a single message: the device and my goal, which check groups I want to include this time, which items I have already tested and can skip, and what accessories/network/time I have available right now. Using the A–K groups in SKILL.en.md, give a short explanation and your recommended default combination (C unlocking and J flashing GrapheneOS are high-risk and off by default).
 2. After I reply, record my choices, skipped items, and progress in verification/state.json in my working directory (copy it from templates/state.json), and write raw evidence to verification/logs/—never into the repository.
 3. Start with the read-only Group B baseline; whenever I need to operate the computer/phone, enter a password, switch network/proxy, plug or unplug USB, or press phone buttons, stop immediately and tell me exactly what to do. Do not change settings, install apps, unlock, wipe data, or flash without my explicit consent.

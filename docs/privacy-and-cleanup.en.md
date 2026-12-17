@@ -20,7 +20,7 @@
 First build the awareness “when I see something, think of how it could leak.” Each category below appeared in this real session or could appear in your evidence:
 
 | Material | Sensitive information it may contain | Default handling |
-|---|---|---|
+| --- | --- | --- |
 | Unboxing video, exterior photos | Name/phone number/address/order number on the shipping label; rooms, belongings, faces, voices at home; screen contents in reflections | Local only; before sharing crop/mask the shipping label and background and check reflections; videos/photos may also carry camera-device and GPS metadata |
 | Settings screenshots (About phone, system update, battery, network, etc.) | Serial number, IMEI, phone number, account email/avatar, notification contents, Wi‑Fi names, IP/MAC, carrier name, app list, time | Keep only the necessary region; cover thoroughly before publishing; report only summaries/last 4 digits |
 | adb / fastboot / dumpsys / logcat logs | Device serial number, IMEI (if readable), accounts, Wi‑Fi SSID/BSSID, IP, location hints, app/notification/usage traces, carrier info; **raw dumpsys collected by scripts often contains these** | Raw logs stay local; share only relevant fields excerpted and redacted; do not paste whole raw logs into public issues/chat |
@@ -45,6 +45,7 @@ First build the awareness “when I see something, think of how it could leak.�
 - **Access permissions matter even locally**: do not place evidence in public folders on shared computers or synced cloud drives; protect it with your own account. For a shared/borrowed computer, handle adb authorization and adbkey per Section 3.4 after use.
 - **Minimize even what the Agent sees**: give the Agent only relevant fragments of raw logs; when a local summary suffices, do not send the whole file. **Passwords, verification codes, account login state, payment information, and proxy subscriptions must never be sent to an Agent or written into logs/chat**. If sent by accident, stop distribution immediately and change passwords/revoke sessions per platform advice.
 - **Evidence lifecycle**: collect → use to judge and write the redacted report → keep per your decision (for returns/warranty) or delete. Do not hoard unneeded raw material long-term.
+
 ### 2.2 How to redact text logs
 
 1. Keep the original file untouched and **make a copy** for redaction; do not edit the sole original until it can no longer be cross-checked.
@@ -53,6 +54,7 @@ First build the awareness “when I see something, think of how it could leak.�
 4. Before publishing/sending search once for: `serial number`, IMEI, `+86`, phone numbers starting with `1[3-9]`, `@`, `wlan0`/`SSID`, BSSID, `ipv4`, `http` and similar keywords, to confirm nothing slipped through. Replace real values found in the search results, then check again.
 
 **Example wording in a report (with placeholders)**:
+
 ```text
 H2 Actual dialed call | ✅ Observed pass | <date time> | Called <phone/customer-service number redacted>, ACTIVE timer 00:26, voice RAT=LTE, hung up returned to idle; user confirmed both sides heard clearly | verification/logs/<redacted call summary>
 B3 Lock state | ✅ Observed pass | <date time> | flash.locked=1 / verifiedbootstate=green / vbmeta.device_state=locked | verification/logs/<read-only summary>
@@ -80,6 +82,7 @@ B3 Lock state | ✅ Observed pass | <date time> | flash.locked=1 / verifiedboots
   - Keep: may maintain the current VoLTE/calling configuration and suit continued daily use; in the report's “open items” state which tools remain and that they may stop working after reboot/OTA.
   - Remove: may make the calling configuration fail too and DIALING reappear (see [T10](troubleshooting.en.md#t10-signal-and-data-work-and-even-in_service-shows-but-dialing-stays-in-dialing-including-after-grapheneos)); you may consider removing them before a return/handover, but be prepared for “calls may need reconfiguration,” and retest an actual call after removal (if still in use).
 - [ ] **Your own apps and system packages**: the Agent must not delete your personal apps, system packages, or unknown files.
+
 ### 3.2 Test files gallery trash downloads and cloud sync
 
 - [ ] **Measured and deleted this session**: `/sdcard/Pictures/PixelVerify` (test images/screenshots/samples, etc.) and the temporary test files placed under `/data/local/tmp` this session; media rescan was then triggered to confirm no residue appears in the gallery.
@@ -101,12 +104,13 @@ B3 Lock state | ✅ Observed pass | <date time> | flash.locked=1 / verifiedboots
 - [ ] **USB debugging**: turn off “USB debugging” after cleanup is done; optionally turn off “Developer options.” Once off, adb no longer works—so this comes last in cleanup.
 - [ ] **Revoke USB debugging authorizations**: Developer options > Revoke USB debugging authorizations (makes the phone forget computers it once trusted); this session's wipe/relock also clears authorizations automatically.
 - [ ] **adb keys on the computer**: if you verified on a shared/borrowed/someone else's computer, consider deleting `adbkey` and `adbkey.pub` in `.android` under that computer's user directory (other devices using `adb` will need to reauthorize too); your own daily computer need not delete them. Confirm the path before deleting so you do not remove other files by mistake.
+
 ### 3.5 Restore settings changed this session (against the original baseline)
 
 Do not just flip switches back; also check for residual keys. Specific records from this session:
 
 | Item | During testing | Restored after cleanup | How to verify |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Smooth display / high refresh rate | Enabled, `mActiveModeId=2`, about 120 Hz | Off, `mActiveModeId=1`, 60 Hz | Settings page state + `dumpsys` display modes |
 | Peak/minimum refresh rate override keys | Written during tests | `peak_refresh_rate`, `min_refresh_rate` restored to `null`; residual `settings system peak_refresh_rate=60.0` deleted | `adb shell settings get system peak_refresh_rate` / `min_refresh_rate` |
 | Stay awake while plugged in `stay_on_while_plugged_in` | Temporarily set to 2 | Restored to `0` | `adb shell settings get global stay_on_while_plugged_in` |
@@ -127,6 +131,7 @@ Do not just flip switches back; also check for residual keys. Specific records f
 ### 3.7 Accessibility certificates device administration accounts and other security items
 
 If any of the following was installed/enabled during verification for testing, check item by item and withdraw only with consent:
+
 - [ ] **Accessibility services**: turn off accessibility permissions for test tools/helper apps or uninstall the app.
 - [ ] **User-installed CA certificates**: Settings > Security > Encryption & credentials > Trusted credentials > User; delete test packet-capture/debugging certificates (after deletion Wi‑Fi/proxy that rely on them may stop working; ask whether you need this first).
 - [ ] Restore permissions changed during testing such as **notification access, device admin apps, default apps, display over other apps/usage access**.
@@ -138,6 +143,7 @@ If any of the following was installed/enabled during verification for testing, c
 - [ ] Write `verification/report.md`: status per group (observed/user-confirmed/not tested/skipped/failed), evidence index, boundaries, cleanup results, apps/settings you choose to keep, open items.
 - [ ] The report and any summary to share are redacted: no real serial numbers/IMEI/phone numbers/accounts/real Wi‑Fi names/IPs/MACs/faces/voices/proxy credentials. Raw evidence remains local only, or is deleted per your decision.
 - [ ] For a return/handover: back up/export the evidence and personal data you need first, then handle the phone per platform requirements; do not leave raw evidence on the phone you hand over.
+
 ---
 
 ## 4. Factory Reset: An Option, Not the Default, and Not “Mandatory Cleanup”
@@ -145,7 +151,7 @@ If any of the following was installed/enabled during verification for testing, c
 ### 4.1 First distinguish “cleanup” and “factory reset”
 
 | | Group K cleanup (mandatory wrap-up) | Factory reset (optional) |
-|---|---|---|
+| --- | --- | --- |
 | What it does | Uninstalls test apps, deletes test files, restores temporary settings, turns off debugging, privacy review | Wipes the whole phone's user data/accounts/apps/settings and returns it to the initial state |
 | Scope of impact | Touches only items produced/changed by this session's testing (with your consent) | All personal data, photos, contacts, messages, apps, account login state, Wi‑Fi/proxy/calling helper configuration |
 | Consent requirement | Your consent item by item | **Separate, explicit consent**; the Agent must not execute it on its own or tap confirmation for you |
@@ -167,6 +173,7 @@ If any of the following was installed/enabled during verification for testing, c
 4. **Network and proxy**: saved Wi‑Fi and proxy/VPN configuration are wiped; redoing the setup wizard may need a network/proxy (see [T6](troubleshooting.en.md#t6-setup-wizard-is-stuck-after-a-data-wipe-or-cannot-get-past-google-sign-in)), which you reconfigure.
 5. **It does not change the system/lock state**: factory reset wipes only user data; it does **not** turn unlocked back to locked, does not downgrade OTA, does not turn GrapheneOS back to stock, and cannot fix abnormal relock states. Do not relock on incomplete stock “to get clean”; that is a red line in [T7](troubleshooting.en.md#t7-unlocking-and-relocking-wipe-data-when-green-and-yellow-are-expected).
 6. **Evidence/report still exist**: rebooting or resetting does not restore deleted raw evidence; to keep it for returns/warranty/support, export the needed evidence to a safe local location first. Conversely, ordinary deletion is not “forensically unrecoverable”; where handover privacy demands more, choose reset or a secure-erase method per platform/organization rules, and do not advertise ordinary deletion as absolutely safe.
+
 ### 4.4 How to decide (advice, not a decision made for you)
 
 - **Keep using it yourself**: usually **no** factory reset is needed; doing Group K cleanup is enough. If you rely on third-party calling helpers, do not reset lightly; keep them and know that calls must be retested after reboot/OTA.

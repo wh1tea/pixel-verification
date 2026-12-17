@@ -46,6 +46,7 @@ In the **user's current working directory** (not this repository), create <code>
 Record at least: device alias; known model/codename/OS; selected/skipped groups; status of each step; the relative or local absolute path of each piece of evidence; why something was not tested; user-confirmation times; the next action awaiting a human; and the breakpoint decision.
 
 Use this fixed status vocabulary:
+
 - <code>pending</code> not started; <code>in_progress</code> in progress
 - <code>pass_observed</code> actually observed/measured as passing in this run
 - <code>pass_user_confirmed</code> the user explicitly said they did it and confirmed it; not independently verified by this Agent

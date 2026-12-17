@@ -9,7 +9,7 @@
 ## 1. Summary of Conclusions
 
 | Group | Result | Basis type | One-line explanation |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | A Unboxing and appearance | To be filled | Human confirmation / not tested | |
 | B Read-only baseline | To be filled | Measured | |
 | ... | | | |
@@ -23,7 +23,7 @@ Status terms: pass_observed = measured in this run; pass_user_confirmed = confir
 ## 2. Device and Timeline
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Model / codename / SKU | |
 | OS / build / security patch | |
 | Slot / bootloader | |
@@ -43,11 +43,13 @@ Timeline (key milestones): [...]
 ## 4. Results by Group
 
 ### A Unboxing and Appearance — [status]
+
 - What the human saw/confirmed: [...]
 - Evidence: [local path / redacted image name]
 - Boundary: [e.g., box consistency was only confirmed verbally by the user and was not independently checked]
 
 ### B Read-only Identity and Baseline — [status]
+
 - Key readings: [model, codename, build, patch, lock, green/orange/yellow, SELinux, battery, storage]
 - Unlock eligibility: [whether `get_unlock_ability` was checked; value; time of check]
 - Raw files: [...]
@@ -77,7 +79,7 @@ Timeline (key milestones): [...]
 ## 8. Evidence Index (local only; do not commit to the repository)
 
 | Type | Path | Notes / sensitive? |
-|---|---|---|
+| --- | --- | --- |
 | Read-only collection report/facts | verification/logs/... | Contains serial numbers/IMEI, etc.; local only |
 | Screen/camera/audio samples | verification/... | May contain faces/voices; local only |
 

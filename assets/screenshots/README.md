@@ -5,7 +5,7 @@
 这些是**已经仓库所有者审阅并批准公开**的截图（2026‑12‑17）。四张都是 1080×2400 PNG、无 EXIF；不包含序列号、IMEI、手机号、通知内容、SSID/IP/MAC 或人脸。
 
 | 文件 | 展示什么 | 备注 |
-|---|---|---|
+| --- | --- | --- |
 | stock-system-update-available.png | 原厂 Android 系统更新页：发现更新 | 2026‑12‑17；OTA 前 Android 15 界面，Pixel 8 |
 | stock-system-update-progress.png | 原厂 OTA 下载/安装进度 | 2026‑12‑17；OTA 前 Android 15 界面；约 3.18 GB；不同版本界面可能不同 |
 | stock-system-update-uptodate.png | 原厂更新页：系统已是最新 | 显示 Android 17 / 补丁 2026‑10‑05；版本会过时 |

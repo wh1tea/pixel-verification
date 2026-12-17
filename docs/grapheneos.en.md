@@ -49,7 +49,7 @@ Please tell me which option you choose. If you choose ③, please also confirm: 
 ## 1. Scope, Risks, and Preparation
 
 | Item | Requirement / Notes |
-|---|---|
+| --- | --- |
 | Device | Measured baseline is for **Pixel 8 / `shiba` only**: model `GPJ41`, 8 GB + 128 GB. First confirm the codename/model read-only; never flash another model's image. For other Pixel models, follow only GrapheneOS's official supported-device list and official steps; they were not tested in this repository. |
 | Official starting points | Read the [GrapheneOS official CLI installation guide](https://grapheneos.org/install/cli) first; release page [grapheneos.org/releases](https://grapheneos.org/releases), signing material [grapheneos.org/allowed_signers](https://grapheneos.org/allowed_signers). This guide does not replace official steps. |
 | Prerequisites | The [Section 0 breakpoint](#0-the-breakpoint-flashing-grapheneos-is-a-separate-explicit-user-decision) has been passed, and backup/data-wipe confirmation has been completed; the phone has enough charge, the computer has a stable direct USB connection, the network works, and the user is next to the phone. |
@@ -132,7 +132,7 @@ Observed reminder: from unlocking to having USB debugging re-enabled again can t
 ### 4.1 Actual readings from that run
 
 | Item | Observed in this run |
-|---|---|
+| --- | --- |
 | Flashed / first boot | GrapheneOS **2026121000** (official `shiba-install-2026121000.zip`; first boot after relocking succeeded) |
 | Automatic update on reboot | 2026121000 → **2026121001**; build `CP4A.261205.008.B2`; Android 17 / SDK 37; security patch `2026-12-05`; slots `_b`; `sys.boot.reason=reboot,ota`. **No log was captured at the actual download time, so no statement about how long the download took can be made from this.** |
 | Final lock state | `ro.boot.flash.locked=1`, `ro.boot.verifiedbootstate=yellow`, `ro.boot.vbmeta.device_state=locked` (read-only capture at 21:09:10); fastboot immediately after relocking had read `unlocked:no`. |
@@ -200,7 +200,7 @@ If any of the following occurs, **stop first**, record the situation, and report
 ## 7. Evidence Claims: What You Can and Cannot Say
 
 | Type | What may be written for this run | Conclusions that must not be stretched |
-|---|---|---|
+| --- | --- | --- |
 | Official explanation (consulted 2026-12-17) | Official CLI order and warnings for unlocking/flashing/relocking; GrapheneOS custom AVB makes relocking show `yellow`; the official Pixel 8 verified boot hash `cd7479653aa88208f9f03034810ef9b7b0af8a9d41e2000e458ac403a2acb233`. | Do not present official docs as something measured; official pages change, so their being current is not guaranteed. |
 | Observed in this run | Official package SHA-256/signature results; official `flash-all.bat` EXIT 0 / 158.9 seconds; lock state `locked=1`/`yellow`; automatic OTA to 2026121001 (`CP4A.261205.008.B2`, Android 17, patch 2026-12-05, slot `_b`); SELinux Enforcing; battery 98.55%; `/data` about 3%; an actual call reached ACTIVE with a timer; after reboot overrides were null and the server was not running yet calling still worked. | Do not write as if every device/every carrier behaves the same; do not say "permanently fixed VoLTE"; do not say "proven genuine/new"; do not call `yellow` abnormal; do not treat 158.9 seconds as a guarantee. |
 | Unverified / to recheck | Whether the hash shown on the yellow boot screen matches the official one (not photographed character by character); whether Carrier overrides persist (not visible after the observed reboot); each helper's contribution (no ablation); full D1–D6 on GrapheneOS (not rerun); long-term stability (not tested); independent audit (not done); warranty (no guarantee). | Do not write "verified", "permanent fix", "fully retested", or "under warranty". |

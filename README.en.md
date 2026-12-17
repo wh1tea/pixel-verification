@@ -24,7 +24,7 @@ This repository distills the full, bumpy journey of one real Pixel 8—from unbo
 ## Scope and limits
 
 | Item | Notes |
-|---|---|
+| --- | --- |
 | Tested baseline | **Pixel 8, codename shiba, 8 GB + 128 GB, international GPJ41**; one complete verification run: stock Android 15 → Wi‑Fi OTA to Android 17 → GrapheneOS flashed with authorization. |
 | Expected to be adaptable | Pixel 8a, Pixel 9 / 9 Pro, and similar models that also use Android + fastboot; the workflow, checklists, and prompts are a reference, **but have not been verified on hardware**—hardware specs, camera, OTA UI, and carrier VoLTE paths may differ, so probe first before applying anything. |
 | Not guaranteed | Does not guarantee detection of every refurbished/modified/fraudulent device, and does not replace official diagnostics or warranty; it only systematizes visible evidence, human observation, and risk points. |
@@ -60,7 +60,7 @@ A Appearance → B Read-only baseline → (optional: C Unlock/relock, or skip it
 ## Check groups and who does what
 
 | Group | What it covers | Who does it | Recommended by default? |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | A Unboxing and appearance | Packaging/seals/body/screen scratches, accessories | **Human**: look and photograph for evidence | Recommended |
 | B Read-only identity and baseline | Model and codename, OS version, lock state, boot chain, battery health readings; optional check of unlock eligibility | **Agent**: read-only adb / fastboot queries | Recommended; cheapest |
 | C Bootloader unlock → relock | fastboot unlock, wipe, re-enable debugging, relock verification | Human confirms with button presses + Agent directs; **wipes data, risky** | Only when explicitly needed |

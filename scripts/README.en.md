@@ -7,7 +7,7 @@ This directory contains only helper scripts that can be read offline. It does no
 > **Privacy warning: collected logs stay local only by default.** `collect_readonly.ps1` records the device serial number, build/baseband information, and saves raw output such as `getprop`, `dumpsys`, and `service call iphonesubinfo`; this content may include device identifiers, SIM/network information, or other personal data. Redact it before any public repository, screenshot, or chat (remove serial numbers, IMEI, phone numbers, Wi‑Fi/account/host names, etc.), and do not directly commit `pixel-verification-logs/` or any raw screenshots. The script itself does not write the host name, and `*_readonly_facts.json` contains no `host` field, but raw collection files must still be treated as sensitive data.
 
 | Script | Purpose | Touches the device by default? |
-|---|---|---|
+| --- | --- | --- |
 | `collect_readonly.ps1` | One read-only collection pass for acceptance evidence (properties, settings, battery, display, storage, sensor service, IMEI diagnostics, kernel information); writes a report and a facts JSON | Needs one ADB device in `device` state; read-only queries only — no reboot, no data wipe, no settings changes |
 | `wait_for_boot.ps1` | Sparse polling until Android boot completes (`sys.boot_completed=1`) | Read-only queries; no reboot, no settings changes; the device disappearing during a reboot is expected |
 | `run_official_flash.ps1` | Wraps the **unmodified** official `flash-all.bat` and logs the full run | **Dry-run** by default: starts no process, writes no files; only with `-Execute` does it actually run the official script |
@@ -31,7 +31,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\collect_readonly.p
 ```
 
 | Parameter | Default | Description |
-|---|---|---|
+| --- | --- | --- |
 | `-Serial` | Empty (auto) | Target device serial number. When empty, it auto-selects only if exactly one device in `adb devices` has `device` status; with 0 or several devices it warns and refuses to collect with exit code 2. An explicitly given serial that is not in `device` state is also refused (exit code 2). |
 | `-Adb` | `adb` | adb executable name or path; by default it is found on `PATH`. |
 | `-OutDir` | `.\pixel-verification-logs` | Output directory (relative to the current directory). Created only after the device check passes. |
@@ -65,7 +65,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\wait_for_boot.ps1 
 ```
 
 | Parameter | Default | Description |
-|---|---|---|
+| --- | --- | --- |
 | `-Serial` | Empty (auto) | Target serial number. When empty, polling accepts only exactly one device in `device` state; if several appear at the same time it warns immediately and exits 2 (it will not guess). While there is no `device` device yet, it keeps waiting. |
 | `-Adb` | `adb` | adb executable name or path. |
 | `-TimeoutSeconds` | `300` | Total timeout in seconds (fractions allowed, must be > 0). |
@@ -99,7 +99,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_official_flash
 ```
 
 | Parameter | Required | Description |
-|---|---|---|
+| --- | --- | --- |
 | `-OfficialDir` | Yes | Official package directory; must exist, be a directory, and contain `flash-all.bat`. The script only reads it; the child's working directory is this directory. |
 | `-LogDir` | Yes | Log directory; if it exists it must not be a file. Dry-run does not create it; `-Execute` creates it as needed. |
 | `-ToolsDir` | No | platform-tools directory containing `fastboot.exe`; its existence is checked, and its path is temporarily prepended to the child's `PATH` (affects only this process and its children; does not change user/system environment variables). |

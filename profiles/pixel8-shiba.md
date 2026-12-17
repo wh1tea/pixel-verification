@@ -7,7 +7,7 @@
 ## 一眼识别
 
 | 字段 | 本次实测机读数 | 说明 |
-|---|---|---|
+| --- | --- | --- |
 | ro.product.model | Pixel 8 | 其它 Pixel 不应套用 |
 | ro.product.device | shiba | 代号最重要；8 Pro 是 husky，8a 是 akita（未实测） |
 | SKU | ro.boot.product.hardware.sku = GPJ41 | 地区/批次不同可能不同，不等同于真伪 |
